@@ -57,6 +57,51 @@ def render_doctor_view():
     else:
         st.warning("좌측에서 임상 노트를 입력하고 분석 버튼을 누르면 AI 모델 기반 진단 결과 리포트가 시각화됩니다.")
 
+    st.divider()
+    _render_neo4j_graph_section(show_results)
+
+
+def _render_neo4j_graph_section(show_results: bool):
+    st.markdown('<div class="section-header">4. Knowledge Graph (Neo4j)</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<p style="color:#4B5563;font-size:14px;margin-bottom:16px;">'
+        'HPO 표현형 · 질환 · 유전자 · 변이 간의 연관 관계를 Neo4j 지식 그래프로 시각화합니다.'
+        '</p>',
+        unsafe_allow_html=True
+    )
+
+    if show_results:
+        st.markdown(
+            """
+            <div class="neo4j-graph-container">
+                <div class="neo4j-graph-placeholder">
+                    <div style="font-size:48px;margin-bottom:12px;">🔗</div>
+                    <div style="font-size:16px;font-weight:600;color:#1E3A8A;margin-bottom:6px;">
+                        Neo4j Knowledge Graph
+                    </div>
+                    <div style="font-size:13px;color:#6B7280;">
+                        HPO → Disease → Gene → Variant 연관 그래프가 이곳에 렌더링됩니다.
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+    else:
+        st.markdown(
+            """
+            <div class="neo4j-graph-container neo4j-graph-inactive">
+                <div class="neo4j-graph-placeholder">
+                    <div style="font-size:40px;margin-bottom:10px;opacity:0.4;">🔗</div>
+                    <div style="font-size:14px;color:#9CA3AF;">
+                        임상 노트를 분석하면 지식 그래프가 표시됩니다.
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
 
 def _render_diagnosis_results():
     st.markdown('<div class="section-header">3. AI Diagnosis & Gene Prioritization Results</div>', unsafe_allow_html=True)

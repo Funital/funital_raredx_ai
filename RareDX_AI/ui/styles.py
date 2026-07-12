@@ -77,5 +77,26 @@ def inject_styles():
         margin-bottom: 6px;
     }
     .stAlert { border-radius: 8px; }
+    .neo4j-graph-container {
+        background: linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 100%);
+        border: 2px dashed #3B82F6;
+        border-radius: 16px;
+        padding: 0;
+        min-height: 420px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 8px;
+        margin-bottom: 24px;
+    }
+    .neo4j-graph-inactive {
+        background: #F9FAFB;
+        border-color: #D1D5DB;
+        min-height: 200px;
+    }
+    .neo4j-graph-placeholder {
+        text-align: center;
+        padding: 40px;
+    }
 </style>
 """, unsafe_allow_html=True)
